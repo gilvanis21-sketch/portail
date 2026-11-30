@@ -3,7 +3,7 @@
 
 def test_la_page_repond(client):
     reponse = client.get("/")
-    assert reponse.status_code == 999
+    assert reponse.status_code == 200
     assert "Portail de rendez-vous" in reponse.get_data(as_text=True)
 
 
