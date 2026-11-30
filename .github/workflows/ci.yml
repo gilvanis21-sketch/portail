@@ -45,3 +45,15 @@ jobs:
             ${{ env.IMAGE }}:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
+  deploiement:
+    needs: image
+    runs-on: self-hosted
+    steps:
+      - name: Nom de l'image en minuscules
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
+
+      - name: Deployer l'image de ce commit
+        run: kubectl set image deployment/portail portail=${{ env.IMAGE }}:${{ github.sha }}
+
+      - name: Verifier que le deploiement a abouti
+        run: kubectl rollout status deployment/portail --timeout=120s
