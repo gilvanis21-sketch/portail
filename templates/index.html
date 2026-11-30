@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portail de rendez-vous — MédiSud</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='portail.css') }}">
+</head>
+<body>
+<header class="bandeau">
+  <div>
+    <p class="marque">MédiSud</p>
+    <h1>Portail de rendez-vous</h1>
+  </div>
+  <dl class="identite">
+    <dt>instance</dt><dd class="instance">{{ instance }}</dd>
+    <dt>version</dt><dd>{{ version }}</dd>
+    <dt>base</dt><dd>{{ moteur }}{% if erreur_base %} — injoignable{% endif %}</dd>
+    <dt>cache</dt><dd>{{ etat_cache }}</dd>
+  </dl>
+</header>
+
+{% if erreur_base %}
+<p class="alerte">
+  <strong>Service dégradé.</strong> La base de données est injoignable : la prise
+  de rendez-vous est suspendue. La sonde <code>/sante</code> répond 503, et le
+  répartiteur a dû retirer cette instance de la rotation.
+</p>
+{% endif %}
+
+<main>
+  <section class="carte">
+    <h2>Prendre un rendez-vous</h2>
+    <form id="formulaire" method="post" action="/rdv">
+      <div class="champs">
+        <label>Patient
+          <input name="patient" required placeholder="Nom et prénom">
+        </label>
+        <label>Site
+          <select name="site" required>
+            {% for site in sites %}<option>{{ site }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Praticien
+          <select name="praticien" required>
+            {% for praticien in praticiens %}<option>{{ praticien }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Date
+          <input type="date" name="date_rdv" required min="{{ aujourdhui }}">
+        </label>
+        <label>Heure
+          <select name="heure_rdv" required>
+            {% for heure in heures %}<option>{{ heure }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Motif
+          <input name="motif" placeholder="Consultation de suivi">
+        </label>
+      </div>
+      <input type="hidden" name="confirmer" value="1">
+      <button type="submit">Confirmer le rendez-vous</button>
+      <p class="note">
+        Le formulaire envoie un <code>POST /rdv</code> et affiche la réponse JSON
+        telle quelle : c'est la même réponse que celle obtenue avec
+        <code>curl</code> pendant les TP.
+      </p>
+    </form>
+    <pre id="reponse" hidden></pre>
+  </section>
+
+  <section class="carte">
+    <h2>État du service</h2>
+    <p class="chiffre">{{ total }}<span>rendez-vous enregistrés</span></p>
+    <h3>Les derniers enregistrés</h3>
+    {% if prochains %}
+    <table>
+      <thead><tr><th>#</th><th>Patient</th><th>Site</th><th>Praticien</th><th>Date</th><th>Heure</th></tr></thead>
+      <tbody>
+      {% for rdv in prochains %}
+        <tr>
+          <td>{{ rdv.id }}</td><td>{{ rdv.patient }}</td><td>{{ rdv.site }}</td>
+          <td>{{ rdv.praticien }}</td><td>{{ rdv.date_rdv }}</td><td>{{ rdv.heure_rdv }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="vide">Aucun rendez-vous à afficher.</p>
+    {% endif %}
+
+    <h3>Créneaux libres (7 jours)</h3>
+    <ul class="creneaux">
+      {% for creneau in creneaux[:8] %}
+      <li><strong>{{ creneau.site }}</strong> {{ creneau.date_rdv }}
+        <span>{{ creneau.libres | length }} libres</span></li>
+      {% else %}
+      <li class="vide">Aucun créneau calculé.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Sondes : <a href="/vivant"><code>/vivant</code></a> (vivacité, sans dépendance)
+    · <a href="/sante"><code>/sante</code></a> (disponibilité, teste la base)
+    · <a href="/rdv"><code>/rdv</code></a> · <a href="/creneaux"><code>/creneaux</code></a>
+  </p>
+</footer>
+
+<script>
+  const formulaire = document.getElementById("formulaire");
+  const sortie = document.getElementById("reponse");
+  formulaire.addEventListener("submit", async (evenement) => {
+    evenement.preventDefault();
+    const reponse = await fetch("/rdv", {
+      method: "POST",
+      body: new FormData(formulaire),
+    });
+    const corps = await reponse.json();
+    sortie.hidden = false;
+    sortie.textContent = reponse.status + " " + JSON.stringify(corps, null, 2);
+    sortie.className = reponse.ok ? "ok" : "erreur";
+  });
+</script>
+</body>
+</html>

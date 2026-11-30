@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portail
+spec:
+  replicas: 3                      # L'ÉTAT VOULU : Kubernetes maintient 3 pods
+  selector:
+    matchLabels:
+      app: portail                 # le Deployment gère les pods portant ce label
+  template:                        # le modèle de chaque pod
+    metadata:
+      labels:
+        app: portail               # DOIT correspondre au selector
+    spec:
+      containers:
+        - name: portail
+          image: portail:1.0
+          imagePullPolicy: IfNotPresent   # utilise l'image chargée, ne va pas sur Docker Hub
+          ports:
+            - containerPort: 8000
+          env:
+            - name: INSTANCE              # le nom du pod, pour voir qui répond
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          livenessProbe:                  # « suis-je bloqué ? » -> REDÉMARRE le conteneur
+            httpGet: { path: /vivant, port: 8000 }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:                 # « puis-je servir ? » -> RETIRE du Service
+            httpGet: { path: /sante, port: 8000 }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: "50m", memory: "64Mi" }   # réservé pour le pod
+            limits:   { cpu: "500m", memory: "256Mi" } # maximum autorisé

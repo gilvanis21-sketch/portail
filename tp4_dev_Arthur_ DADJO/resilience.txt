@@ -1,0 +1,14 @@
+NAME                      READY   STATUS    RESTARTS      AGE
+portail-bd7b5466f-4rtb8   1/1     Running   2 (49m ago)   3h
+portail-bd7b5466f-78nqz   1/1     Running   2 (49m ago)   3h
+portail-bd7b5466f-sd9rg   1/1     Running   0             2m18s
+
+
+kubectl delete pod sd9rg 
+NAME                      READY   STATUS              RESTARTS      AGE
+portail-bd7b5466f-4rtb8   1/1     Running             2 (49m ago)   3h
+portail-bd7b5466f-78nqz   1/1     Running             2 (49m ago)   3h
+portail-bd7b5466f-rb5ck   0/1     ContainerCreating   0             3s
+
+
+15:48:42.514 000 (ligne 3248)

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: portail
+spec:
+  type: NodePort          # accessible depuis l'extérieur du cluster
+  selector:
+    app: portail          # le label
+  ports:
+    - port: 80            # port du Service
+      targetPort: 8000    # port du conteneur

@@ -1,0 +1,8 @@
+== docker pull ==
+82b9f4939e458e4be2b76f2efeeceef1461a5943: Pulling from gilvanis21-sketch/portail
+Digest: sha256:3ccae820cb3f4dbc79803f58e8a45209b4c17fb6de85fdde0786b7046a68cc8b
+Status: Image is up to date for ghcr.io/gilvanis21-sketch/portail:82b9f4939e458e4be2b76f2efeeceef1461a5943
+ghcr.io/gilvanis21-sketch/portail:82b9f4939e458e4be2b76f2efeeceef1461a5943
+== curl /sante ==
+{"base":"ok","cache":"absent","instance":"ci","statut":"ok","version":"1.0"}
+

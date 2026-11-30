@@ -1,0 +1,12 @@
+NAME                          READY   STATUS    RESTARTS      AGE
+pod/portail-bd7b5466f-4rtb8   1/1     Running   2 (43m ago)   173m
+pod/portail-bd7b5466f-78nqz   1/1     Running   2 (43m ago)   173m
+pod/portail-bd7b5466f-t2jb8   1/1     Running   2 (43m ago)   173m
+
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+service/kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP        22h
+service/portail      NodePort    10.106.36.61   <none>        80:31260/TCP   164m
+
+NAME                   ENDPOINTS                                         AGE
+endpoints/kubernetes   192.168.49.2:8443                                 22h
+endpoints/portail      10.244.0.2:8000,10.244.0.4:8000,10.244.0.5:8000   164m

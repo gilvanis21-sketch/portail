@@ -1,0 +1,93 @@
+=== MONTÉE 3 -> 10 ===
+16:16:00
+deployment.apps/portail scaled
+NAME                      READY   STATUS    RESTARTS      AGE
+portail-bd7b5466f-48svx   1/1     Running   0             3m15s
+portail-bd7b5466f-4rtb8   1/1     Running   2 (74m ago)   3h25m
+portail-bd7b5466f-5c6rs   1/1     Running   0             3m15s
+portail-bd7b5466f-78nqz   1/1     Running   2 (74m ago)   3h25m
+portail-bd7b5466f-bw887   1/1     Running   0             3m15s
+portail-bd7b5466f-gr9gk   1/1     Running   0             3m15s
+portail-bd7b5466f-jh9z9   1/1     Running   0             3m15s
+portail-bd7b5466f-rb5ck   1/1     Running   0             25m
+portail-bd7b5466f-rqf7z   1/1     Running   0             3m15s
+portail-bd7b5466f-t6dpl   1/1     Running   0             3m15s
+16:16:41
+NAME                      READY   STATUS    RESTARTS      AGE
+portail-bd7b5466f-48svx   1/1     Running   0             3m55s
+portail-bd7b5466f-4rtb8   1/1     Running   2 (75m ago)   3h25m
+portail-bd7b5466f-5c6rs   1/1     Running   0             3m55s
+portail-bd7b5466f-78nqz   1/1     Running   2 (75m ago)   3h25m
+portail-bd7b5466f-bw887   1/1     Running   0             3m55s
+portail-bd7b5466f-gr9gk   1/1     Running   0             3m55s
+portail-bd7b5466f-jh9z9   1/1     Running   0             3m55s
+portail-bd7b5466f-rb5ck   1/1     Running   0             25m
+portail-bd7b5466f-rqf7z   1/1     Running   0             3m55s
+portail-bd7b5466f-t6dpl   1/1     Running   0             3m55s
+NAME      ENDPOINTS                                                        AGE
+portail   10.244.0.10:8000,10.244.0.11:8000,10.244.0.12:8000 + 7 more...   3h16m
+
+=== DESCENTE 10 -> 2 ===
+16:16:41
+deployment.apps/portail scaled
+NAME                      READY   STATUS    RESTARTS      AGE
+portail-bd7b5466f-48svx   1/1     Running   0             3m55s
+portail-bd7b5466f-4rtb8   1/1     Running   2 (75m ago)   3h25m
+portail-bd7b5466f-5c6rs   1/1     Running   0             3m55s
+portail-bd7b5466f-78nqz   1/1     Running   2 (75m ago)   3h25m
+portail-bd7b5466f-bw887   1/1     Running   0             3m55s
+portail-bd7b5466f-gr9gk   1/1     Running   0             3m55s
+portail-bd7b5466f-jh9z9   1/1     Running   0             3m55s
+portail-bd7b5466f-rb5ck   1/1     Running   0             25m
+portail-bd7b5466f-rqf7z   1/1     Running   0             3m55s
+portail-bd7b5466f-t6dpl   1/1     Running   0             3m55s
+portail-bd7b5466f-t6dpl   1/1     Terminating   0             3m55s
+portail-bd7b5466f-bw887   1/1     Terminating   0             3m55s
+portail-bd7b5466f-gr9gk   1/1     Terminating   0             3m55s
+portail-bd7b5466f-jh9z9   1/1     Terminating   0             3m56s
+portail-bd7b5466f-5c6rs   1/1     Terminating   0             3m56s
+portail-bd7b5466f-rqf7z   1/1     Terminating   0             3m56s
+portail-bd7b5466f-48svx   1/1     Terminating   0             3m56s
+portail-bd7b5466f-rb5ck   1/1     Terminating   0             25m
+portail-bd7b5466f-t6dpl   1/1     Terminating   0             3m56s
+portail-bd7b5466f-gr9gk   1/1     Terminating   0             3m56s
+portail-bd7b5466f-rb5ck   1/1     Terminating   0             25m
+portail-bd7b5466f-jh9z9   1/1     Terminating   0             3m57s
+portail-bd7b5466f-bw887   1/1     Terminating   0             3m57s
+portail-bd7b5466f-5c6rs   1/1     Terminating   0             3m57s
+portail-bd7b5466f-rqf7z   1/1     Terminating   0             3m58s
+portail-bd7b5466f-48svx   1/1     Terminating   0             3m58s
+portail-bd7b5466f-rb5ck   0/1     Completed     0             25m
+portail-bd7b5466f-rb5ck   0/1     Completed     0             25m
+portail-bd7b5466f-rb5ck   0/1     Completed     0             25m
+portail-bd7b5466f-jh9z9   0/1     Completed     0             3m59s
+portail-bd7b5466f-jh9z9   0/1     Completed     0             3m59s
+portail-bd7b5466f-jh9z9   0/1     Completed     0             3m59s
+portail-bd7b5466f-bw887   0/1     Completed     0             4m
+portail-bd7b5466f-5c6rs   0/1     Completed     0             4m
+portail-bd7b5466f-5c6rs   0/1     Completed     0             4m
+portail-bd7b5466f-5c6rs   0/1     Completed     0             4m1s
+portail-bd7b5466f-rqf7z   0/1     Completed     0             4m1s
+portail-bd7b5466f-rqf7z   0/1     Completed     0             4m1s
+portail-bd7b5466f-rqf7z   0/1     Completed     0             4m1s
+portail-bd7b5466f-48svx   0/1     Completed     0             4m1s
+portail-bd7b5466f-48svx   0/1     Completed     0             4m1s
+portail-bd7b5466f-48svx   0/1     Completed     0             4m1s
+portail-bd7b5466f-t6dpl   0/1     Completed     0             4m2s
+portail-bd7b5466f-t6dpl   0/1     Completed     0             4m2s
+portail-bd7b5466f-t6dpl   0/1     Completed     0             4m2s
+portail-bd7b5466f-gr9gk   0/1     Completed     0             4m2s
+portail-bd7b5466f-gr9gk   0/1     Completed     0             4m2s
+portail-bd7b5466f-gr9gk   0/1     Completed     0             4m2s
+portail-bd7b5466f-bw887   0/1     Completed     0             4m2s
+portail-bd7b5466f-bw887   0/1     Completed     0             4m2s
+NAME                      READY   STATUS    RESTARTS      AGE
+portail-bd7b5466f-4rtb8   1/1     Running   2 (75m ago)   3h26m
+portail-bd7b5466f-78nqz   1/1     Running   2 (75m ago)   3h26m
+NAME      ENDPOINTS                         AGE
+portail   10.244.0.4:8000,10.244.0.5:8000   3h17m
+
+
+
+=== Codes non-200 dans la boucle ===
+15:48:42.514 000 (ligne 3248)

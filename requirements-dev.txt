@@ -1,0 +1,4 @@
+# Dependances de developpement : installees par le pipeline (seance 5),
+# jamais dans l'image.
+pytest==9.2.0
+ruff==0.17.3

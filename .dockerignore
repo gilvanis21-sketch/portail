@@ -1,0 +1,18 @@
+# Rien de tout cela n'a sa place dans l'image
+.git
+.gitignore
+__pycache__/
+*.pyc
+.venv/
+
+# SECRET : ne doit jamais entrer dans l'image
+mdp_base.txt
+
+# Fichiers d'orchestration et livrables
+
+compose.yaml
+deployment.yaml
+service.yaml
+*.txt
+!requirements.txt
+*.zip
