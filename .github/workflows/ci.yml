@@ -5,6 +5,22 @@ on:
   pull_request:
 
 jobs:
+  secrets:                      # LE PREMIER job du pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # il faut TOUT l'historique, pas le dernier commit
+
+      - uses: gitleaks/gitleaks-action@v2
+
+  tests:
+    needs: secrets              # les tests ne demarrent QUE si gitleaks passe
+    runs-on: ubuntu-latest
+    steps:
+      # ... le reste de ton job tests, inchange ...
+
+jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
