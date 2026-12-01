@@ -18,12 +18,6 @@ jobs:
     needs: secrets              # les tests ne demarrent QUE si gitleaks passe
     runs-on: ubuntu-latest
     steps:
-      # ... le reste de ton job tests, inchange ...
-
-jobs:
-  tests:
-    runs-on: ubuntu-latest
-    steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
