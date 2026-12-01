@@ -5,3 +5,4 @@ venv/
 .pytest_cache/
 mdp_base.txt
 DOSSIER/
+.env
