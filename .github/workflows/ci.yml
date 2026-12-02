@@ -35,10 +35,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Nom de l'image en minuscules
-        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
+      - name: 1. Construire SANS publier
+        uses: docker/build-push-action@v6
+        with:
+          push: false                 # on ne publie pas encore
+          load: true                  # mais l'image existe localement
+          tags: portail:${{ github.sha }}
 
-      - uses: docker/setup-buildx-action@v3
+      - name: 2. Analyser
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: portail:${{ github.sha }}
+          severity: CRITICAL,HIGH     # seulement ce qui est actionnable
+          ignore-unfixed: true        # ... et qui a un correctif
+          exit-code: "1"              # un resultat fait ECHOUER le job
 
       - uses: docker/login-action@v3
         with:
@@ -46,15 +56,12 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: docker/build-push-action@v6
+      - name: 3. Publier (on n'arrive ici que si l'analyse est passee)
+        uses: docker/build-push-action@v6
         with:
-          context: .
           push: true
-          tags: |
-            ${{ env.IMAGE }}:${{ github.sha }}
-            ${{ env.IMAGE }}:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
+
   deploiement:
     needs: image
     runs-on: self-hosted
