@@ -50,7 +50,7 @@ jobs:
           ignore-unfixed: true        # ... et qui a un correctif
           exit-code: "1"              # un resultat fait ECHOUER le job
 
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
