@@ -20,7 +20,7 @@
 
 
 # creer l'imagge a partir de cette versionn de pytho(3.12-slim)
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 # Securite : appliquer les correctifs Debian publies depuis la sortie de l'image de base
 # ( libzstd1 CVE-2026-124851, signalee par trivy)
