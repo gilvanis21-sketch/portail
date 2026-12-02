@@ -35,10 +35,12 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
   COPY requirements.txt .
   RUN pip install --no-cache-dir -r requirements.txt 
   
-  COPY --chown=portail:portail . .
+ 
 # Basculer sur l'utilisateur non privilégié creer plus haut   
   USER portail
   EXPOSE 8000
+
+  COPY --chown=portail:portail . .
 
 # gunicorn : serveur de production, 2 workers, écoute sur toutes les interfaces
   CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "2", "portail:app"]
