@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262      # v4
 
       - name: 1. Construire SANS publier
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           push: false                 # on ne publie pas encore
           load: true                  # mais l'image existe localement
@@ -63,7 +63,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 3. Publier (on n'arrive ici que si l'analyse est passee)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           push: true
           tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
