@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: pip                  # 1. vos dependances Python
+    directory: "/"                          #    la ou est requirements.txt
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: docker               # 2. l'image de BASE du Dockerfile
+    directory: "/"
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions       # 3. les actions de vos workflows
+    directory: "/"
+    schedule:
+      interval: weekly
