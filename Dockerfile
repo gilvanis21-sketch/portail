@@ -22,6 +22,10 @@
 # creer l'imagge a partir de cette versionn de pytho(3.12-slim)
 FROM python:3.12-slim
 
+# Securite : appliquer les correctifs Debian publies depuis la sortie de l'image de base
+# ( libzstd1 CVE-2026-124851, signalee par trivy)
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
 # creer un utilisateurs non privilégié 
   RUN useradd --create-home --uid 10001 portail
   WORKDIR /app
